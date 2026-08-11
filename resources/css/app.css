@@ -15,6 +15,7 @@
     --color-brand-text-gray: #666666;
     --color-brand-border-gray: #e5e5e5;
     --color-brand-light-bg: #fafafa;
+    --color-brand-news-bg: #f1f3f2;
 }
 
 .line-clamp-2 {
@@ -56,4 +57,93 @@
 
 .testimonial-gradient {
     background: linear-gradient(to right, rgba(28, 28, 28, 0.95) 0%, rgba(28, 28, 28, 0.8) 60%, rgba(28, 28, 28, 0.4) 100%);
+}
+
+/* Shared framing used by the contact panel and footer in the UI artboards. */
+.site-panel {
+    margin-inline: 0.5rem;
+    border-radius: 0.25rem;
+}
+
+.site-panel--contact {
+    margin-top: 0.5rem;
+}
+
+.site-panel--footer {
+    margin-block: 0.5rem;
+}
+
+.site-panel--section {
+    margin-block: 0.5rem;
+    overflow: hidden;
+}
+
+.site-mosaic {
+    gap: 0.25rem;
+    background-color: #ffffff;
+}
+
+.home-hero {
+    min-height: clamp(720px, 62vw, 1050px);
+}
+
+.home-hero__content {
+    padding-bottom: clamp(150px, 15vw, 250px);
+}
+
+.product-swatch--clay {
+    background-color: #ce854d;
+}
+
+.product-swatch--sage {
+    background-color: #777966;
+}
+
+.product-swatch--forest {
+    background-color: #394b3e;
+}
+
+.product-swatch--brick {
+    background-color: #a44b45;
+}
+
+.product-swatch--stone {
+    background-color: #aaa790;
+}
+
+.product-color-list .product-color:nth-of-type(1) {
+    background-color: #8b4513;
+}
+
+.product-color-list .product-color:nth-of-type(2) {
+    background-color: #d2691e;
+}
+
+.product-color-list .product-color:nth-of-type(3) {
+    background-color: #cd853f;
+}
+
+.product-color-list .product-color:nth-of-type(4) {
+    background-color: #deb887;
+}
+
+.payment-logo {
+    width: 3.5rem;
+    height: 2.375rem;
+    border-radius: 0.125rem;
+    object-fit: cover;
+}
+
+@media (max-width: 640px) {
+    .site-panel {
+        margin-inline: 0.25rem;
+    }
+
+    .home-hero {
+        min-height: 700px;
+    }
+
+    .home-hero__content {
+        padding-bottom: 180px;
+    }
 }

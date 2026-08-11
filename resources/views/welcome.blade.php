@@ -139,9 +139,9 @@
                         </div>
                     </div>
                     <h3 class="text-sm font-medium text-brand-dark mb-2">Handicraft Wooden Chairs</h3>
-                    <div class="flex items-center space-x-1.5 mb-2">
+                    <div class="product-color-list flex items-center space-x-1.5 mb-2">
                         @foreach($product['colors'] as $color)
-                        <span class="w-3 h-3 rounded-full border border-gray-200" style="background-color: {{ $color }}"></span>
+                        <span class="product-color w-3 h-3 rounded-full border border-gray-200"></span>
                         @endforeach
                         <span class="text-[10px] text-gray-400 ml-1">+ more</span>
                     </div>
@@ -440,19 +440,14 @@
 
             {{-- Bottom Bar --}}
             <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row items-center justify-between">
-                <p class="text-[10px] text-gray-500 mb-4 md:mb-0">© Furniture Hub 2025. All rights reserved.</p>
+                <p class="text-[10px] text-gray-500 mb-4 md:mb-0">&copy; Furniture Hub {{ now()->year }}. All rights reserved.</p>
                 <div class="flex items-center space-x-6 text-[10px] text-gray-500">
                     <span>Developed by <span class="text-brand-orange">7Needle Pvt Ltd</span></span>
                     <a href="#" class="hover:text-white transition">Terms & Conditions</a>
                     <a href="#" class="hover:text-white transition">Privacy Policy</a>
                     <a href="#" class="hover:text-white transition">Cookies</a>
                 </div>
-                <div class="flex items-center space-x-2 mt-4 md:mt-0">
-                    <div class="w-8 h-5 bg-gray-700 rounded flex items-center justify-center text-[8px] text-white font-bold">VISA</div>
-                    <div class="w-8 h-5 bg-gray-700 rounded flex items-center justify-center text-[8px] text-white font-bold">MC</div>
-                    <div class="w-8 h-5 bg-gray-700 rounded flex items-center justify-center text-[8px] text-white font-bold">AMEX</div>
-                    <div class="w-8 h-5 bg-gray-700 rounded flex items-center justify-center text-[8px] text-white font-bold">PP</div>
-                </div>
+                <div class="mt-4 md:mt-0">@include('partials.payment-logos')</div>
             </div>
         </div>
     </footer>

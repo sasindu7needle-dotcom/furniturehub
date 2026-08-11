@@ -13,3 +13,7 @@ Route::get('/about-us', function () {
 Route::get('/aboutus', function () {
     return view('aboutus');
 });
+
+Route::get('/shop', function () {
+    return view('shop');
+})->name('shop');
