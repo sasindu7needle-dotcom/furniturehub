@@ -1,10 +1,10 @@
 @php
     $activePage = $activePage ?? '';
     $navigation = [
-        ['key' => 'home', 'label' => 'HOME', 'href' => route('home'), 'dropdown' => true],
+        ['key' => 'home', 'label' => 'HOME', 'href' => route('home')],
         ['key' => 'about', 'label' => 'ABOUT US', 'href' => route('about')],
         ['key' => 'shop', 'label' => 'SHOP', 'href' => route('shop')],
-        ['key' => 'services', 'label' => 'SERVICES', 'href' => '#'],
+        ['key' => 'services', 'label' => 'SERVICES', 'href' => route('services')],
         ['key' => 'projects', 'label' => 'PROJECTS', 'href' => '#'],
         ['key' => 'news', 'label' => 'NEWS', 'href' => '#'],
     ];

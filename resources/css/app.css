@@ -134,16 +134,96 @@
     object-fit: cover;
 }
 
+.product-lifestyle__panel {
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(1.75rem);
+    outline: none;
+    cursor: pointer;
+    transition:
+        opacity 650ms ease,
+        transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+        flex-grow 800ms cubic-bezier(0.22, 1, 0.36, 1),
+        flex-basis 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-lifestyle.is-visible .product-lifestyle__panel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.product-lifestyle__panel:nth-child(2) { transition-delay: 80ms, 80ms, 0ms, 0ms; }
+.product-lifestyle__panel:nth-child(3) { transition-delay: 160ms, 160ms, 0ms, 0ms; }
+.product-lifestyle__panel:nth-child(4) { transition-delay: 240ms, 240ms, 0ms, 0ms; }
+.product-lifestyle__panel:nth-child(5) { transition-delay: 320ms, 320ms, 0ms, 0ms; }
+
+.product-lifestyle__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.045);
+    filter: saturate(0.92) brightness(0.88);
+    transition:
+        transform 950ms cubic-bezier(0.22, 1, 0.36, 1),
+        filter 650ms ease;
+}
+
+.product-lifestyle__panel.is-active .product-lifestyle__image,
+.product-lifestyle__panel:hover .product-lifestyle__image,
+.product-lifestyle__panel:focus-visible .product-lifestyle__image {
+    transform: scale(1);
+    filter: saturate(1) brightness(1);
+}
+
+@media (min-width: 1024px) {
+    .product-detail-shell {
+        background: linear-gradient(to right, #ffffff 0%, #ffffff 47%, #f1f5f3 47%, #f1f5f3 100%);
+    }
+}
+
+@media (min-width: 768px) {
+    .product-lifestyle {
+        display: flex;
+        height: clamp(35rem, 40vw, 47.5rem);
+        min-height: 0;
+    }
+
+    .product-lifestyle__panel {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 0;
+    }
+
+    .product-lifestyle__panel.is-active {
+        flex-grow: 3;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .product-lifestyle__panel,
+    .product-lifestyle__image {
+        transition: none;
+    }
+
+    .product-lifestyle__panel {
+        opacity: 1;
+        transform: none;
+    }
+}
+
 @media (max-width: 640px) {
     .site-panel {
         margin-inline: 0.25rem;
     }
 
     .home-hero {
-        min-height: 700px;
+        min-height: 820px;
     }
 
     .home-hero__content {
-        padding-bottom: 180px;
+        padding-bottom: 250px;
     }
 }
