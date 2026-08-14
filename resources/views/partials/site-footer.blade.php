@@ -17,10 +17,17 @@
             <div class="lg:col-span-5">
                 <h3 class="mb-5 text-sm font-medium">Sign up for Exclusive News</h3>
                 <p class="mb-10 text-xs text-gray-400">Stay connected with us and never miss a beat.</p>
-                <form class="max-w-[510px]" action="#" method="post">
+                @if (session('newsletter_status'))
+                    <p class="mb-4 border-l-2 border-emerald-500 bg-white/5 px-4 py-3 text-xs text-emerald-300" role="status">{{ session('newsletter_status') }}</p>
+                @endif
+                @error('newsletter_email')
+                    <p class="mb-4 border-l-2 border-red-500 bg-white/5 px-4 py-3 text-xs text-red-300" role="alert">{{ $message }}</p>
+                @enderror
+                <form class="max-w-[510px]" action="{{ route('newsletter.store') }}" method="post">
+                    @csrf
                     <label for="{{ $newsletterId ?? 'newsletter-email' }}" class="sr-only">Your email address</label>
                     <div class="flex border-b border-gray-500">
-                        <input id="{{ $newsletterId ?? 'newsletter-email' }}" type="email" placeholder="Your email address" class="min-w-0 flex-1 bg-transparent py-3 text-xs text-white outline-none placeholder:text-gray-400">
+                        <input id="{{ $newsletterId ?? 'newsletter-email' }}" name="newsletter_email" type="email" value="{{ old('newsletter_email') }}" required maxlength="150" autocomplete="email" placeholder="Your email address" class="min-w-0 flex-1 bg-transparent py-3 text-xs text-white outline-none placeholder:text-gray-400">
                         <button type="submit" class="flex items-center gap-2 py-3 text-xs text-white transition hover:text-brand-orange">Subscribe <span aria-hidden="true">↗</span></button>
                     </div>
                 </form>
@@ -41,8 +48,8 @@
                 <ul class="space-y-4 text-xs text-gray-400">
                     <li><a href="{{ route('about') }}" class="hover:text-white">About</a></li>
                     <li><a href="{{ route('shop') }}" class="hover:text-white">Our Shop</a></li>
-                    <li><a href="#" class="hover:text-white">Projects</a></li>
-                    <li><a href="#" class="hover:text-white">News</a></li>
+                    <li><a href="{{ route('projects') }}" class="hover:text-white">Projects</a></li>
+                    <li><a href="{{ route('news') }}" class="hover:text-white">News</a></li>
                     <li><a href="#" class="hover:text-white">Testimonials</a></li>
                 </ul>
             </div>
@@ -61,7 +68,7 @@
         <div class="flex flex-col gap-6 border-t border-gray-600 py-7 text-[10px] text-gray-400 lg:flex-row lg:items-center lg:justify-between">
             <p>&copy; Furniture Hub {{ now()->year }}. All rights reserved</p>
             <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
-                <span>&bull; &nbsp;Designed by <strong class="text-teal-500">7needle</strong></span>
+                <span>&bull; &nbsp;Designed by <a href="https://7needle.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-teal-500 transition hover:text-teal-400">7Needle</a></span>
                 <a href="#" class="hover:text-white">&bull; &nbsp;Terms &amp; Conditions</a>
                 <a href="#" class="hover:text-white">&bull; &nbsp;Privacy Policy</a>
                 <a href="#" class="hover:text-white">&bull; &nbsp;Cookies</a>

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Explore Furniture Hub's renovation, custom design, space planning, and 3D visualization services.">
     <title>Services | Furniture Hub</title>
+    @include('partials.favicon')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-white font-sans text-brand-dark antialiased">
@@ -12,7 +13,7 @@
         <img src="{{ asset('images/services/hero.webp') }}" alt="Warm dining room framed by an arched doorway" class="absolute inset-0 h-full w-full object-cover object-[center_47%]">
         <div class="absolute inset-0 bg-black/50"></div>
 
-        @include('partials.site-header', ['activePage' => 'services', 'contactHref' => '#contact'])
+        @include('partials.site-header', ['activePage' => 'services'])
 
         <div class="absolute inset-x-0 bottom-0 mx-auto grid w-full max-w-[1600px] gap-8 px-6 pb-16 text-white sm:px-10 lg:grid-cols-2 lg:px-14 lg:pb-20">
             <div>

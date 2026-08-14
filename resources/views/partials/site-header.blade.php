@@ -5,8 +5,8 @@
         ['key' => 'about', 'label' => 'ABOUT US', 'href' => route('about')],
         ['key' => 'shop', 'label' => 'SHOP', 'href' => route('shop')],
         ['key' => 'services', 'label' => 'SERVICES', 'href' => route('services')],
-        ['key' => 'projects', 'label' => 'PROJECTS', 'href' => '#'],
-        ['key' => 'news', 'label' => 'NEWS', 'href' => '#'],
+        ['key' => 'projects', 'label' => 'PROJECTS', 'href' => route('projects')],
+        ['key' => 'news', 'label' => 'NEWS', 'href' => route('news')],
     ];
 @endphp
 
@@ -46,7 +46,7 @@
                     <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                 </button>
             </div>
-            <a href="{{ $contactHref ?? '#contact' }}" class="flex h-full items-center gap-1.5 rounded-r-lg bg-brand-orange px-6 text-[11px] font-semibold tracking-wide text-white transition hover:bg-brand-orange-hover">
+            <a href="{{ $contactHref ?? route('contact') }}" class="flex h-full items-center gap-1.5 rounded-r-lg bg-brand-orange px-6 text-[11px] font-semibold tracking-wide text-white transition hover:bg-brand-orange-hover">
                 <span>CONTACT</span>
                 <svg class="h-2.5 w-2.5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
             </a>
@@ -65,7 +65,7 @@
                         'text-gray-600 hover:text-brand-orange' => $activePage !== $item['key'],
                     ])>{{ $item['label'] }}</a>
                 @endforeach
-                <a href="{{ $contactHref ?? '#contact' }}" class="mt-3 block rounded bg-brand-orange px-4 py-3 text-center text-xs font-semibold text-white">CONTACT</a>
+                <a href="{{ $contactHref ?? route('contact') }}" class="mt-3 block rounded bg-brand-orange px-4 py-3 text-center text-xs font-semibold text-white">CONTACT</a>
             </nav>
         </details>
     </div>

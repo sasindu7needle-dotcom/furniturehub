@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Furniture Hub creates considered furniture, custom interiors, and enduring spaces for modern living.">
     <title>Furniture Hub | Designer Furniture for Modern Living</title>
+    @include('partials.favicon')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-white font-sans text-brand-dark antialiased">
@@ -37,7 +38,7 @@
         <img src="{{ asset('images/home/hero.webp') }}" alt="Furniture Hub tropical living room collection" class="absolute inset-0 h-full w-full object-cover object-center">
         <div class="absolute inset-0 bg-gradient-to-r from-black/55 via-black/20 to-transparent"></div>
 
-        @include('partials.site-header', ['activePage' => 'home', 'contactHref' => '#contact'])
+        @include('partials.site-header', ['activePage' => 'home'])
 
         <div class="home-hero__content absolute inset-0 mx-auto flex h-full w-full max-w-[1600px] flex-col justify-end px-6 pt-28 text-white sm:px-10 lg:px-14">
             <div class="max-w-3xl">
@@ -53,9 +54,13 @@
 
         <nav class="absolute bottom-0 left-0 right-0 z-10 border-t border-white/30 bg-black/20 text-white backdrop-blur-sm" aria-label="Collection categories">
             <div class="mx-auto grid max-w-[1600px] grid-cols-1 px-6 sm:px-10 md:grid-cols-3 lg:px-14">
-                @foreach (['Designer Furniture', 'Space Transformation', 'Custom Design'] as $index => $category)
-                    <a href="#" class="flex items-center justify-between border-b border-white/20 py-7 text-[11px] font-semibold uppercase tracking-wide transition hover:text-brand-orange md:border-b-0 md:px-8 md:first:pl-0 md:last:pr-0">
-                        <span class="{{ $index === 0 ? 'border-b border-white pb-1' : '' }}">{{ $category }}</span>
+                @foreach ([
+                    ['label' => 'Designer Furniture', 'href' => route('shop')],
+                    ['label' => 'Space Transformation', 'href' => route('projects')],
+                    ['label' => 'Custom Design', 'href' => route('contact')],
+                ] as $index => $category)
+                    <a href="{{ $category['href'] }}" class="flex items-center justify-between border-b border-white/20 py-7 text-[11px] font-semibold uppercase tracking-wide transition hover:text-brand-orange md:border-b-0 md:px-8 md:first:pl-0 md:last:pr-0">
+                        <span class="{{ $index === 0 ? 'border-b border-white pb-1' : '' }}">{{ $category['label'] }}</span>
                         <span aria-hidden="true">↗</span>
                     </a>
                 @endforeach
@@ -121,7 +126,7 @@
                     <p class="mb-6 flex items-center gap-4 text-[11px] font-medium uppercase text-gray-300 before:block before:h-px before:w-10 before:bg-gray-400">Quality That Endures</p>
                     <h2 class="mb-8 text-4xl font-medium leading-tight tracking-[-0.03em] sm:text-5xl">We know how to<br>deliver <span class="text-gray-500">your vision</span></h2>
                     <p class="mb-9 text-sm leading-7 text-gray-400">Korem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.</p>
-                    <a href="#" class="inline-block bg-brand-orange px-8 py-4 text-[11px] font-semibold uppercase text-white transition hover:bg-brand-orange-hover">Explore More</a>
+                    <a href="{{ route('services') }}" class="inline-block bg-brand-orange px-8 py-4 text-[11px] font-semibold uppercase text-white transition hover:bg-brand-orange-hover">Explore More</a>
                 </div>
             </div>
         </div>
@@ -132,7 +137,7 @@
                 ['image' => 'category-craft.webp', 'eyebrow' => 'In-Depth Details:', 'title' => 'Craftsmanship'],
                 ['image' => 'category-materials.webp', 'eyebrow' => 'Materials That Matter:', 'title' => 'Materials & Care'],
             ] as $category)
-                <a href="#" class="group relative min-h-[330px] overflow-hidden">
+                <a href="{{ route('news') }}" class="group relative min-h-[330px] overflow-hidden">
                     <img src="{{ asset('images/home/' . $category['image']) }}" alt="{{ $category['title'] }}" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.035]">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent"></div>
                     <div class="absolute bottom-8 left-8 right-8 text-white">
@@ -169,16 +174,16 @@
                     <p class="mb-5 flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.12em] text-gray-500 before:block before:h-px before:w-10 before:bg-gray-400">Featured Projects</p>
                     <h2 class="text-3xl font-medium leading-tight tracking-[-0.03em] sm:text-4xl lg:text-[48px]">Experience the art of<br><span class="text-gray-400">interior design</span></h2>
                 </div>
-                <a href="#" class="inline-block self-start bg-brand-orange px-8 py-4 text-[11px] font-semibold uppercase text-white transition hover:bg-brand-orange-hover sm:self-auto">All Projects</a>
+                <a href="{{ route('projects') }}" class="inline-block self-start bg-brand-orange px-8 py-4 text-[11px] font-semibold uppercase text-white transition hover:bg-brand-orange-hover sm:self-auto">All Projects</a>
             </div>
             <div class="grid gap-10 md:grid-cols-3">
                 @foreach ($projects as $project)
                     <article class="group">
-                        <a href="#" class="mb-6 block aspect-[4/5] overflow-hidden bg-gray-100">
+                        <a href="{{ route('projects') }}" class="mb-6 block aspect-[4/5] overflow-hidden bg-gray-100">
                             <img src="{{ asset('images/home/' . $project['image']) }}" alt="{{ $project['title'] }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.035]" loading="lazy">
                         </a>
                         <p class="mb-3 text-[10px] uppercase tracking-[0.12em] text-gray-400">{{ $project['category'] }}</p>
-                        <a href="#" class="flex items-end justify-between gap-4 border-b border-gray-300 pb-5">
+                        <a href="{{ route('projects') }}" class="flex items-end justify-between gap-4 border-b border-gray-300 pb-5">
                             <h3 class="text-lg font-semibold leading-6 transition group-hover:text-brand-orange">{{ $project['title'] }}</h3>
                             <span class="text-lg" aria-hidden="true">↗</span>
                         </a>
@@ -213,7 +218,7 @@
                 @for ($i = 0; $i < 3; $i++)
                     <article class="group">
                         <p class="mb-4 text-[10px] uppercase tracking-[0.12em] text-gray-400">August 09, 2025</p>
-                        <a href="#" class="flex items-end justify-between gap-5 border-b border-gray-400 pb-5">
+                        <a href="{{ route('news') }}" class="flex items-end justify-between gap-5 border-b border-gray-400 pb-5">
                             <h3 class="text-lg font-semibold leading-6 transition group-hover:text-brand-orange">Furniture: How we make each<br>piece unique</h3><span class="text-xl" aria-hidden="true">↗</span>
                         </a>
                         <p class="pt-5 text-xs leading-6 text-gray-500">Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis.</p>
@@ -232,7 +237,7 @@
             <div class="max-w-lg">
                 <p class="mb-6 flex items-center gap-4 text-[11px] font-medium uppercase text-gray-300 before:block before:h-px before:w-10 before:bg-gray-400">Contact Us</p>
                 <h2 class="mb-9 text-4xl font-medium leading-tight tracking-[-0.03em] text-white sm:text-5xl lg:text-[55px]">Your dream space<br><span class="text-gray-500">starts here...!</span></h2>
-                <a href="mailto:hello@furniturehub.com" class="inline-block bg-brand-orange px-9 py-4 text-[11px] font-semibold text-white transition hover:bg-brand-orange-hover">CONTACT US NOW</a>
+                <a href="{{ route('contact') }}" class="inline-block bg-brand-orange px-9 py-4 text-[11px] font-semibold text-white transition hover:bg-brand-orange-hover">CONTACT US NOW</a>
             </div>
         </div>
     </section>

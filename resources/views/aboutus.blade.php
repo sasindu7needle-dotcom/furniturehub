@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Discover Furniture Hub's culture, values, craftsmanship, and approach to considered furniture design.">
     <title>About Us | Furniture Hub</title>
+    @include('partials.favicon')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-white font-sans text-brand-dark antialiased">
@@ -12,7 +13,7 @@
         <img src="{{ asset('images/about/hero.webp') }}" alt="Furniture Hub restaurant interior" class="absolute inset-0 h-full w-full object-cover object-[center_48%]">
         <div class="absolute inset-0 bg-black/35"></div>
 
-        @include('partials.site-header', ['activePage' => 'about', 'contactHref' => '#contact'])
+        @include('partials.site-header', ['activePage' => 'about'])
 
         <div class="absolute inset-0 mx-auto flex h-full w-full max-w-[1600px] flex-col justify-end px-6 pb-16 pt-28 text-white sm:px-10 lg:px-14 lg:pb-28">
             <p class="mb-5 text-[11px] font-medium uppercase tracking-[0.14em] text-white/80">About</p>
@@ -62,7 +63,7 @@
             </div>
             <div class="group relative min-h-[350px] overflow-hidden">
                 <img src="{{ asset('images/about/gallery-4.webp') }}" alt="Outdoor coastal furniture" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.025]">
-                <a href="#" class="absolute bottom-7 right-7 flex h-16 w-16 items-center justify-center rounded-full border border-white/80 bg-black/20 text-[10px] font-medium text-white backdrop-blur-sm transition hover:bg-white hover:text-brand-dark">View All</a>
+                <a href="{{ route('projects') }}" class="absolute bottom-7 right-7 flex h-16 w-16 items-center justify-center rounded-full border border-white/80 bg-black/20 text-[10px] font-medium text-white backdrop-blur-sm transition hover:bg-white hover:text-brand-dark">View All</a>
             </div>
         </div>
     </section>
@@ -134,7 +135,7 @@
                 @for ($i = 0; $i < 3; $i++)
                     <article class="group">
                         <p class="mb-4 text-[10px] uppercase tracking-[0.12em] text-gray-400">August 09, 2025</p>
-                        <a href="#" class="flex items-end justify-between gap-5 border-b border-gray-400 pb-5">
+                        <a href="{{ route('news') }}" class="flex items-end justify-between gap-5 border-b border-gray-400 pb-5">
                             <h3 class="text-lg font-semibold leading-6 transition group-hover:text-brand-orange">Furniture: How we make each<br>piece unique</h3>
                             <span class="text-xl" aria-hidden="true">↗</span>
                         </a>
@@ -154,7 +155,7 @@
             <div class="max-w-lg">
                 <p class="mb-6 flex items-center gap-4 text-[11px] font-medium uppercase text-gray-300 before:block before:h-px before:w-10 before:bg-gray-400">Contact Us</p>
                 <h2 class="mb-9 text-4xl font-medium leading-tight tracking-[-0.03em] text-white sm:text-5xl lg:text-[55px]">Your dream space<br><span class="text-gray-500">starts here...!</span></h2>
-                <a href="mailto:hello@furniturehub.com" class="inline-block bg-brand-orange px-9 py-4 text-[11px] font-semibold text-white transition hover:bg-brand-orange-hover">CONTACT US NOW</a>
+                <a href="{{ route('contact') }}" class="inline-block bg-brand-orange px-9 py-4 text-[11px] font-semibold text-white transition hover:bg-brand-orange-hover">CONTACT US NOW</a>
             </div>
         </div>
     </section>
